@@ -175,7 +175,8 @@
                 ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
                 IsReadOnly="True"
                 ItemsSource="{Binding Records}"
-                SelectedItem="{Binding SelectedRecord, Mode=TwoWay}">
+                SelectedItem="{Binding SelectedRecord, Mode=TwoWay}"
+                Style="{x:Null}">
                 <DataGrid.Columns>
                     <DataGridTextColumn
                         Width="60"

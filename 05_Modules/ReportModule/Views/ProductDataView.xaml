@@ -175,7 +175,8 @@
             CellStyle="{StaticResource DataGridCellStyle1}"
             ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
             IsReadOnly="True"
-            ItemsSource="{Binding ProductData}">
+            ItemsSource="{Binding ProductData}"
+            Style="{x:Null}">
 
             <DataGrid.Columns>
 

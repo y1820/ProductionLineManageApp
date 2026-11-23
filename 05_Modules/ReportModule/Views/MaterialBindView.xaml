@@ -146,7 +146,8 @@
             CellStyle="{StaticResource DataGridCellStyle1}"
             ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
             IsReadOnly="True"
-            ItemsSource="{Binding BindData}">
+            ItemsSource="{Binding BindData}"
+            Style="{x:Null}">
             <DataGrid.Columns>
                 <DataGridTextColumn Width="50" Binding="{Binding Id}" Header="Id" />
                 <DataGridTextColumn Width="160" Binding="{Binding FlowCode}" Header="流水码" />

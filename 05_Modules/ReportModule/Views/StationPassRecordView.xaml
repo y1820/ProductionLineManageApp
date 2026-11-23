@@ -128,7 +128,8 @@
             CellStyle="{StaticResource DataGridCellStyle1}"
             ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
             IsReadOnly="True"
-            ItemsSource="{Binding Records}">
+            ItemsSource="{Binding Records}"
+            Style="{x:Null}">
             <DataGrid.Columns>
                 <DataGridTextColumn
                     Width="60"

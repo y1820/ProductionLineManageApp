@@ -315,22 +315,22 @@ namespace ProductionLineManage.Host.SetupModule.ViewModels
                     },
                 }
             });
-            MenuList.Add(new MenuItemModel()
-            {
-                Icon = "\uec35",
-                Header = "排程",
-                Children = new ObservableCollection<SubItemModel>()
-                {
-                    new SubItemModel()
-                    {
-                        Header  = "工单设置", TargetView="WorkOrderSettingsView", Level = 3
-                    },
-                    new SubItemModel()
-                    {
-                        Header  = "工单下发", TargetView="WorkOrderIssuanceView", Level = 3
-                    }
-                }
-            });
+            //MenuList.Add(new MenuItemModel()
+            //{
+            //    Icon = "\uec35",
+            //    Header = "排程",
+            //    Children = new ObservableCollection<SubItemModel>()
+            //    {
+            //        new SubItemModel()
+            //        {
+            //            Header  = "工单设置", TargetView="WorkOrderSettingsView", Level = 3
+            //        },
+            //        new SubItemModel()
+            //        {
+            //            Header  = "工单下发", TargetView="WorkOrderIssuanceView", Level = 3
+            //        }
+            //    }
+            //});
             MenuList.Add(new MenuItemModel()
             {
                 Icon = "\ue612",
@@ -374,10 +374,10 @@ namespace ProductionLineManage.Host.SetupModule.ViewModels
                     {
                         Header  = "过站明细", TargetView="StationPassRecordView", Level = 3
                     },
-                      new SubItemModel()
-                    {
-                        Header  = "返修查询", TargetView="", Level = 3
-                    },
+                    //  new SubItemModel()
+                    //{
+                    //    Header  = "返修查询", TargetView="", Level = 3
+                    //},
                 }
             });
             MenuList.Add(new MenuItemModel()
@@ -386,26 +386,26 @@ namespace ProductionLineManage.Host.SetupModule.ViewModels
                 Header = "生产",
                 Children = new ObservableCollection<SubItemModel>()
                 {
-                    new SubItemModel()
-                    {
-                        Header  = "生产看板", TargetView="ProductionDashboardView", Level = 3
-                    },
-                     new SubItemModel()
-                    {
-                        Header  = "型号下发", TargetView="IssueProductModelView", Level = 3
-                    },
-                    new SubItemModel()
-                    {
-                        Header  = "产线管理", TargetView="", Level = 3
-                    },
+                    //new SubItemModel()
+                    //{
+                    //    Header  = "生产看板", TargetView="ProductionDashboardView", Level = 3
+                    //},
+                    // new SubItemModel()
+                    //{
+                    //    Header  = "型号下发", TargetView="IssueProductModelView", Level = 3
+                    //},
+                    //new SubItemModel()
+                    //{
+                    //    Header  = "产线管理", TargetView="", Level = 3
+                    //},
                     new SubItemModel()
                     {
                         Header  = "产品工位状态", TargetView="CrossStationInquiryView", Level = 3
                     },
-                    new SubItemModel()
-                    {
-                        Header  = "产品返修", TargetView="ProductRepairView", Level = 3
-                    },
+                    //new SubItemModel()
+                    //{
+                    //    Header  = "产品返修", TargetView="ProductRepairView", Level = 3
+                    //},
                 }
             });
             MenuList.Add(new MenuItemModel()

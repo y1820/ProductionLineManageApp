@@ -71,7 +71,10 @@
                         Margin="0,0,7,0"
                         VerticalAlignment="Center"
                         Text="通讯协议:" />
-                    <TextBlock VerticalAlignment="Center" Text="{Binding StationProtocolType}" x:Name="ProtocolTypeText"/>
+                    <TextBlock
+                        x:Name="ProtocolTypeText"
+                        VerticalAlignment="Center"
+                        Text="{Binding StationProtocolType}" />
                 </DockPanel>
 
                 <DockPanel Margin="0,15,0,0">
@@ -96,11 +99,11 @@
                         <Run Foreground="Red" Text="*" />
                     </TextBlock>
                     <ComboBox
+                        x:Name="DataTypeComboBox"
                         IsEnabled="{Binding IsDataTypeEnabled}"
                         ItemsSource="{Binding DataTypes}"
                         SelectedIndex="{Binding DataTypeIndex}"
-                        SelectedItem="{Binding DataTypeSelectedItem}"
-                        x:Name="DataTypeComboBox"/>
+                        SelectedItem="{Binding DataTypeSelectedItem}" />
                 </DockPanel>
 
                 <DockPanel Margin="0,15,0,0">

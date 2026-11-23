@@ -113,8 +113,8 @@
                         VerticalScrollBarVisibility="Auto">
                         <c:DataAddressPanel
                             DataType="{Binding SelectedItem, ElementName=DataTypeComboBox}"
-                            OutAddress="{Binding DataAddress,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                            OutDataLength="{Binding DataLen,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            OutAddress="{Binding DataAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            OutDataLength="{Binding DataLen, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             ProtocolType="{Binding Text, ElementName=ProtocolTypeText}" />
                     </ScrollViewer>
                 </DockPanel>
