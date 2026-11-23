@@ -118,7 +118,9 @@ namespace ProductionLineManage.Host.SetupModule.ViewModels
 
             _startupFlowStarted = true;
             // 第 1 步：登录（ShowDialog 立即返回，结果在回调中处理）
-            ShowLoginDialog();
+            //ShowLoginDialog();
+            //跳过登录
+            ShowDataLoadDialog(); 
         }
 
         #endregion
