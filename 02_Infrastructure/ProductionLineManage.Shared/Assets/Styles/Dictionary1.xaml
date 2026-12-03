@@ -305,8 +305,10 @@
     <!--  数据源转换到界面 bool类型 取反转换  -->
     <c:BoolNegateConvert x:Key="negateConvert" />
     <c:ExpandCollapseConverter x:Key="ExpandCollapseConverter" />
-
+    
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/ProductionLineManage.Shared;component/Assets/Styles/ExceptionToastStyles.xaml" />
     </ResourceDictionary.MergedDictionaries>
+    
+   
 </ResourceDictionary>

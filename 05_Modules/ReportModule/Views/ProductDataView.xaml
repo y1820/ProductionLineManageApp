@@ -6,6 +6,7 @@
     xmlns:hc="https://handyorg.github.io/handycontrol"
     xmlns:local="clr-namespace:ReportModule.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="clr-namespace:ProductionLineManage.Shared.Assets.Styles;assembly=ProductionLineManage.Shared"
     d:DesignHeight="450"
     d:DesignWidth="1100"
     mc:Ignorable="d">
@@ -166,7 +167,6 @@
         </StackPanel>
 
 
-
         <DataGrid
             Grid.Row="3"
             Margin="8"
@@ -174,68 +174,65 @@
             CanUserAddRows="False"
             CellStyle="{StaticResource DataGridCellStyle1}"
             ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
-            IsReadOnly="True"
-            ItemsSource="{Binding ProductData}"
-            Style="{x:Null}">
-
+            ItemsSource="{Binding ProductData}">
+            
             <DataGrid.Columns>
-
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="50"
                     Binding="{Binding Id}"
                     Header="Id" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="160"
                     Binding="{Binding FlowCode}"
                     Header="流水码" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="140"
                     Binding="{Binding StationName}"
                     Header="工位" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="100"
                     Binding="{Binding ProductTypeName}"
                     Header="型号" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="80"
                     Binding="{Binding LineName}"
                     Header="产线" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="120"
                     Binding="{Binding DataName}"
                     Header="数据名称" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="160"
                     Binding="{Binding DataValue}"
                     Header="数据值" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="80"
                     Binding="{Binding DataUnit}"
                     Header="单位" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="80"
                     Binding="{Binding DataType}"
                     Header="类型" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="80"
                     Binding="{Binding IsRepairText}"
                     Header="是否为返修" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="70"
                     Binding="{Binding StationRecordId}"
                     Header="过站Id" />
 
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="150"
                     Binding="{Binding CreateTime, StringFormat=yyyy-MM-dd HH:mm:ss}"
                     Header="采集时间" />

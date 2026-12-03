@@ -110,6 +110,10 @@ namespace ProductionLineManage.Line.RLD19145.Interaction
                         ProductTypeAsync(value?.ToString() ?? "--"); // PLC 决定型号时更新型号上下文
                         break;
 
+                    case DataNameConstants.RequestRepairStation://返修工位
+
+                        break;
+
                     default:
                         _context.Log($"{dataName} 该数据名称未设置处理方式", LogLevel.Warning);
                         break;
@@ -499,7 +503,7 @@ namespace ProductionLineManage.Line.RLD19145.Interaction
 
         #endregion
 
-        #region ===================== 700 返修 =====================
+        #region ===================== 返修 =====================
 
         /// <summary>返修工位 200：编码规则 + 过站历史查询，写 AllowRepairStation</summary>
         private async Task<(int responseCode, string? dataPayload)> HandleRepairFlowCodeVerifyAsync()
@@ -889,7 +893,39 @@ namespace ProductionLineManage.Line.RLD19145.Interaction
         {
             var result = await _context.ReadAsync(DataNameConstants.RequestRepairStation);
             if (result == null) return 0;
-            return int.TryParse(result.ToString(), out var sequence) ? sequence : 0;
+            if(result is string)
+            {
+                if (_cacheService.HasData<List<craft_StationInfo>>())
+                {
+                    var allStations = _cacheService.GetData<List<craft_StationInfo>>();
+                    var repairStation = allStations.Find(s => s.Code == result.ToString().Trim());
+                    
+                    if (repairStation != null)
+                    {
+                        var processInfo = _cacheService.GetData<List<craft_ProcessInfo>>().Find(p => p.StationId == repairStation.Id);
+                        _context.Log($"PLC请求工位为字符串类型，目标工位：{repairStation.Code} - {repairStation.Name},顺序：{processInfo.Sequence}");
+                        return processInfo.Sequence;
+                    }
+                    else
+                    {
+                        _context.Log("缓存数据里没有找到对应的工位信息", LogLevel.Warning);
+                        return -1;
+                    }
+                }
+                else
+                {
+                    _context.Log("缓存数据里没有找到工位信息集合",LogLevel.Warning);
+                    return -1;
+                }
+            }
+            if(result is int)
+            {
+                int stationId = int.TryParse(result.ToString(), out var sequence) ? sequence : 0;
+                _context.Log($"PLC请求工位为字符串类型，目标工位ID：{stationId}");
+                return stationId;
+            }
+            _context.Log($"没有对应的“请求返修工位”数据类型处理方式，当前数据类型为：{result.GetType()}", LogLevel.Warning);
+            return -1;
         }
 
         #endregion

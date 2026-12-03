@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:ReportModule.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="clr-namespace:ProductionLineManage.Shared.Assets.Styles;assembly=ProductionLineManage.Shared"
     d:DesignHeight="450"
     d:DesignWidth="1100"
     mc:Ignorable="d">
@@ -42,7 +43,10 @@
             Grid.Row="1"
             Margin="10,0,10,8"
             Orientation="Horizontal">
-            <TextBlock VerticalAlignment="Center" FontSize="15" Text="型号" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="15"
+                Text="型号" />
             <ComboBox
                 Width="140"
                 Margin="8,0,0,0"
@@ -100,7 +104,10 @@
             Grid.Row="2"
             Margin="10,0,10,10"
             Orientation="Horizontal">
-            <TextBlock VerticalAlignment="Center" FontSize="15" Text="流水码" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="15"
+                Text="流水码" />
             <TextBox
                 Width="180"
                 Margin="8,0,0,0"
@@ -146,22 +153,45 @@
             CellStyle="{StaticResource DataGridCellStyle1}"
             ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle1}"
             IsReadOnly="True"
-            ItemsSource="{Binding BindData}"
-            Style="{x:Null}">
+            ItemsSource="{Binding BindData}">
             <DataGrid.Columns>
-                <DataGridTextColumn Width="50" Binding="{Binding Id}" Header="Id" />
-                <DataGridTextColumn Width="160" Binding="{Binding FlowCode}" Header="流水码" />
-                <DataGridTextColumn Width="100" Binding="{Binding ProductTypeName}" Header="型号" />
-                <DataGridTextColumn Width="80" Binding="{Binding LineName}" Header="产线" />
-                <DataGridTextColumn Width="140" Binding="{Binding StationName}" Header="工位" />
-                <DataGridTextColumn Width="120" Binding="{Binding BindMaterialName}" Header="物料名称" />
-                <DataGridTextColumn Width="160" Binding="{Binding BindMaterialCode}" Header="物料码" />
-                <DataGridTextColumn Width="80" Binding="{Binding BindStatusText}" Header="绑定状态" />
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
+                    Width="50"
+                    Binding="{Binding Id}"
+                    Header="Id" />
+                <s:ReadOnlyTextColumn
+                    Width="160"
+                    Binding="{Binding FlowCode}"
+                    Header="流水码" />
+                <s:ReadOnlyTextColumn
+                    Width="100"
+                    Binding="{Binding ProductTypeName}"
+                    Header="型号" />
+                <s:ReadOnlyTextColumn
+                    Width="80"
+                    Binding="{Binding LineName}"
+                    Header="产线" />
+                <s:ReadOnlyTextColumn
+                    Width="140"
+                    Binding="{Binding StationName}"
+                    Header="工位" />
+                <s:ReadOnlyTextColumn
+                    Width="120"
+                    Binding="{Binding BindMaterialName}"
+                    Header="物料名称" />
+                <s:ReadOnlyTextColumn
+                    Width="160"
+                    Binding="{Binding BindMaterialCode}"
+                    Header="物料码" />
+                <s:ReadOnlyTextColumn
+                    Width="80"
+                    Binding="{Binding BindStatusText}"
+                    Header="绑定状态" />
+                <s:ReadOnlyTextColumn
                     Width="150"
                     Binding="{Binding BindTime, StringFormat=yyyy-MM-dd HH:mm:ss}"
                     Header="绑定时间" />
-                <DataGridTextColumn
+                <s:ReadOnlyTextColumn
                     Width="150"
                     Binding="{Binding UnbindTime, StringFormat=yyyy-MM-dd HH:mm:ss}"
                     Header="解绑时间" />
