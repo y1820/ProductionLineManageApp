@@ -266,7 +266,7 @@ UPDATE report_MaterialBind
 SET BindStatus = @UnboundStatus, UnbindTime = GETDATE()
 WHERE ProductTypeId = @ProductTypeId
   AND LineId = @LineId
-  AND FlowCode = @FlowCode
+  AND (FlowCode = @FlowCode OR BindMaterialCode = @BindMaterialCode)
   AND StationId = @StationId
   AND BindMaterialName = @MaterialName
   AND BindStatus = @BoundStatus";
@@ -278,6 +278,7 @@ WHERE ProductTypeId = @ProductTypeId
                 FlowCode = flowCode,
                 ctx.StationId,
                 MaterialName = materialName,
+                BindMaterialCode = motorCode,
                 UnboundStatus = BindStatusConstants.UnboundHistory,
                 BoundStatus = BindStatusConstants.Bound
             }, tran);
